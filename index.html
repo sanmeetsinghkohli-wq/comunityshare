@@ -1,0 +1,1958 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Community Share — Connect Donors, NGOs, Receivers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Eco-Friendly Modern Color Palette */
+    :root {
+      --bg-primary: #fafdf9;
+      --bg-secondary: #ffffff;
+      --bg-accent: #f0fdf4;
+      
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      
+      --green-50: #f0fdf4;
+      --green-100: #dcfce7;
+      --green-200: #bbf7d0;
+      --green-300: #86efac;
+      --green-400: #4ade80;
+      --green-500: #22c55e;
+      --green-600: #16a34a;
+      --green-700: #15803d;
+      --green-800: #166534;
+      
+      --teal-50: #f0fdfa;
+      --teal-100: #ccfbf1;
+      --teal-200: #99f6e4;
+      --teal-300: #5eead4;
+      --teal-400: #2dd4bf;
+      --teal-500: #14b8a6;
+      --teal-600: #0d9488;
+      --teal-700: #0f766e;
+      
+      --blue-50: #eff6ff;
+      --blue-500: #3b82f6;
+      --blue-600: #2563eb;
+      
+      --orange-50: #fff7ed;
+      --orange-500: #f97316;
+      --orange-600: #ea580c;
+      
+      --red-50: #fef2f2;
+      --red-500: #ef4444;
+      --red-600: #dc2626;
+      
+      --gradient-primary: linear-gradient(135deg, #22c55e 0%, #14b8a6 100%);
+      --gradient-secondary: linear-gradient(135deg, #14b8a6 0%, #06b6d4 100%);
+      --gradient-accent: linear-gradient(135deg, #84cc16 0%, #22c55e 50%, #14b8a6 100%);
+      --gradient-warm: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+      
+      --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      --shadow-green: 0 10px 30px -5px rgba(34, 197, 94, 0.3);
+      --shadow-teal: 0 10px 30px -5px rgba(20, 184, 166, 0.3);
+      
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 20px;
+      --radius-2xl: 28px;
+      --radius-full: 9999px;
+      
+      --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    /* ========== HEADER ========== */
+    header {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: saturate(180%) blur(20px);
+      padding: 20px 0;
+      box-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid var(--green-100);
+    }
+
+    header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gradient-primary);
+      color: white;
+      font-weight: 900;
+      font-size: 22px;
+      box-shadow: var(--shadow-green);
+      transition: var(--transition);
+      font-family: 'Space Grotesk', sans-serif;
+      position: relative;
+    }
+
+    .logo::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: var(--gradient-primary);
+      border-radius: var(--radius-lg);
+      opacity: 0;
+      transition: var(--transition);
+      z-index: -1;
+      filter: blur(10px);
+    }
+
+    .logo:hover::before {
+      opacity: 0.6;
+    }
+
+    .logo:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-title .title {
+      font-weight: 800;
+      font-size: 24px;
+      color: var(--text-primary);
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title .subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      padding: 10px 20px;
+      border-radius: var(--radius-full);
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 14px;
+      transition: var(--transition-fast);
+      position: relative;
+      letter-spacing: -0.01em;
+    }
+
+    nav a::before {
+      content: '';
+      position: absolute;
+      bottom: 8px;
+      left: 20px;
+      right: 20px;
+      height: 2px;
+      background: var(--green-500);
+      transform: scaleX(0);
+      transition: var(--transition-fast);
+      border-radius: 2px;
+    }
+
+    nav a:hover {
+      color: var(--green-600);
+      background: var(--green-50);
+    }
+
+    nav a:hover::before {
+      transform: scaleX(1);
+    }
+
+    nav a.active {
+      background: var(--gradient-primary);
+      color: white;
+      box-shadow: var(--shadow-green);
+    }
+
+    nav a.active::before {
+      display: none;
+    }
+
+    #adminLink {
+      background: var(--gradient-warm);
+      color: white;
+      box-shadow: 0 4px 14px 0 rgba(249, 115, 22, 0.39);
+    }
+
+    #adminLink:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
+    }
+
+    #logoutBtn {
+      background: var(--red-50);
+      color: var(--red-600);
+    }
+
+    #logoutBtn:hover {
+      background: var(--red-500);
+      color: white;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ========== AUTH SCREENS ========== */
+    .auth-screen {
+      max-width: 480px;
+      margin: 10vh auto;
+      background: var(--bg-secondary);
+      padding: 48px;
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-2xl);
+      text-align: center;
+      border: 1px solid var(--green-100);
+      animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-screen::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-primary);
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .auth-screen h2 {
+      margin: 0 0 32px;
+      color: var(--text-primary);
+      font-size: 36px;
+      font-weight: 800;
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .auth-screen input {
+      width: 100%;
+      padding: 16px 20px;
+      margin: 12px 0;
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--green-100);
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      transition: var(--transition);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    .auth-screen input:focus {
+      outline: none;
+      border-color: var(--green-500);
+      box-shadow: 0 0 0 4px var(--green-100);
+      background: white;
+    }
+
+    .auth-screen input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .auth-screen button {
+      width: 100%;
+      padding: 16px;
+      margin-top: 20px;
+      border-radius: var(--radius-lg);
+      border: none;
+      background: var(--gradient-primary);
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-green);
+      font-family: 'Inter', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    .auth-screen button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px -5px rgba(34, 197, 94, 0.4);
+    }
+
+    .auth-screen button:active {
+      transform: translateY(0);
+    }
+
+    .muted {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-top: 24px;
+    }
+
+    .linkish {
+      color: var(--green-600);
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 700;
+      transition: var(--transition-fast);
+      border-bottom: 2px solid transparent;
+    }
+
+    .linkish:hover {
+      color: var(--green-700);
+      border-bottom-color: var(--green-600);
+    }
+
+    /* ========== HERO SECTION ========== */
+    .hero {
+      margin-top: 32px;
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-2xl);
+      position: relative;
+      border: 1px solid var(--green-100);
+    }
+
+    .hero-slide {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      display: block;
+      transition: opacity 1s ease;
+      opacity: 0;
+      position: absolute;
+      top: 0;
+      left: 0;
+      filter: brightness(0.85);
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+      position: relative;
+    }
+
+    .hero-inner {
+      position: relative;
+      padding: 64px;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.96) 0%, rgba(20, 184, 166, 0.94) 100%);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 48px;
+      align-items: center;
+      min-height: 480px;
+    }
+
+    .hero-controls {
+      position: absolute;
+      right: 24px;
+      bottom: 24px;
+      display: flex;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .hero-controls button {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(20px);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition);
+      font-weight: 700;
+      font-size: 16px;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-controls button:hover {
+      background: rgba(255, 255, 255, 0.35);
+      border-color: rgba(255, 255, 255, 0.6);
+      transform: scale(1.05);
+    }
+
+    .hero-text h1 {
+      margin: 0 0 20px;
+      font-size: 48px;
+      color: white;
+      font-weight: 900;
+      line-height: 1.15;
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-text p {
+      color: rgba(255, 255, 255, 0.95);
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.8;
+      font-weight: 400;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 16px 32px;
+      border-radius: var(--radius-full);
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15px;
+      transition: var(--transition);
+      font-family: 'Inter', sans-serif;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.01em;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: white;
+      color: var(--green-700);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      border: 2px solid white;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-3px);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
+      padding: 32px;
+      border-radius: var(--radius-xl);
+      box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .hero-card strong {
+      font-size: 20px;
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 16px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+    }
+
+    .hero-card ol {
+      padding-left: 24px;
+      margin-top: 16px;
+      color: var(--text-secondary);
+      text-align: left;
+    }
+
+    .hero-card li {
+      margin: 12px 0;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    /* ========== CARDS & GRID ========== */
+    .card {
+      background: var(--bg-secondary);
+      padding: 32px;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 24px;
+      border: 1px solid var(--green-100);
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-2xl);
+      transform: translateY(-4px);
+      border-color: var(--green-200);
+    }
+
+    .card h2, .card h3 {
+      margin-top: 0;
+      color: var(--text-primary);
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .card h2 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .cols-2 {
+      grid-template-columns: 1.3fr 1fr;
+    }
+
+    .cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* ========== FORMS ========== */
+    label {
+      display: block;
+      margin-bottom: 10px;
+      margin-top: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    input[type=text],
+    select,
+    textarea,
+    input[type=file] {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid var(--green-100);
+      border-radius: var(--radius-lg);
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      transition: var(--transition);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    input[type=text]:focus,
+    select:focus,
+    textarea:focus,
+    input[type=file]:focus {
+      outline: none;
+      border-color: var(--green-500);
+      box-shadow: 0 0 0 4px var(--green-100);
+      background: white;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    button {
+      background: var(--gradient-primary);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: var(--radius-lg);
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      box-shadow: var(--shadow-md);
+      letter-spacing: -0.01em;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-green);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .muted-small {
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .muted-note {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 12px;
+      font-weight: 500;
+    }
+
+    /* ========== NGOs PAGE ========== */
+    .ngos-page {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .ngos-page h1 {
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    .ngos-page > p {
+      color: var(--text-secondary);
+      margin-bottom: 56px;
+      font-size: 19px;
+      font-weight: 500;
+    }
+
+    .ngo-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .ngo-card {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-xl);
+      width: 360px;
+      padding: 0;
+      text-align: left;
+      transition: var(--transition);
+      overflow: hidden;
+      border: 1px solid var(--green-100);
+      position: relative;
+    }
+
+    .ngo-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--gradient-primary);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .ngo-card:hover::before {
+      opacity: 1;
+    }
+
+    .ngo-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-2xl);
+      border-color: var(--green-200);
+    }
+
+    .ngo-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .ngo-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .ngo-card h3 {
+      margin: 24px 24px 12px;
+      color: var(--text-primary);
+      font-size: 22px;
+      font-weight: 800;
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .ngo-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0 24px 24px;
+      line-height: 1.9;
+      font-weight: 500;
+    }
+
+    .ngo-card button {
+      margin: 0 24px 24px;
+      width: calc(100% - 48px);
+      background: var(--gradient-primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius-lg);
+      padding: 14px 24px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: var(--transition);
+      box-shadow: var(--shadow-md);
+    }
+
+    .ngo-card button:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-green);
+    }
+
+    .ngo {
+      background: var(--bg-accent);
+      padding: 24px;
+      border-radius: var(--radius-xl);
+      min-width: 280px;
+      border: 1px solid var(--green-200);
+      transition: var(--transition);
+    }
+
+    .ngo:hover {
+      border-color: var(--green-300);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* ========== HOW IT WORKS PAGE ========== */
+    .how-hero {
+      background: var(--gradient-accent);
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+      border-radius: 0 0 50px 50px;
+      box-shadow: var(--shadow-2xl);
+      margin-top: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .how-hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+      background-size: 30px 30px;
+      animation: movePattern 20s linear infinite;
+    }
+
+    @keyframes movePattern {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(30px, 30px); }
+    }
+
+    .how-hero h1 {
+      font-size: 56px;
+      margin-bottom: 16px;
+      font-weight: 900;
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.03em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .how-hero p {
+      font-size: 20px;
+      opacity: 0.95;
+      margin: 0;
+      font-weight: 500;
+      position: relative;
+      z-index: 1;
+    }
+
+    .slider {
+      position: relative;
+      max-width: 1000px;
+      margin: 56px auto;
+      overflow: hidden;
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-2xl);
+      border: 1px solid var(--green-100);
+    }
+
+    .slide {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+      opacity: 0;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .slide.active {
+      opacity: 1;
+      position: relative;
+    }
+
+    .prev, .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      color: var(--green-600);
+      font-size: 24px;
+      border: 2px solid var(--green-200);
+      border-radius: 50%;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      font-weight: 700;
+    }
+
+    .prev:hover, .next:hover {
+      background: white;
+      border-color: var(--green-500);
+      color: var(--green-700);
+      transform: translateY(-50%) scale(1.1);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .prev { left: 24px; }
+    .next { right: 24px; }
+
+    .dots {
+      text-align: center;
+      padding: 20px;
+      background: var(--bg-accent);
+    }
+
+    .dot {
+      height: 10px;
+      width: 10px;
+      margin: 0 6px;
+      display: inline-block;
+      background: var(--green-200);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+
+    .dot:hover {
+      background: var(--green-400);
+      transform: scale(1.3);
+    }
+
+    .dot.active {
+      background: var(--green-600);
+      width: 40px;
+      border-radius: var(--radius-full);
+      box-shadow: 0 0 0 4px var(--green-100);
+    }
+
+    .timeline {
+      max-width: 1100px;
+      margin: 56px auto 100px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      background: var(--bg-secondary);
+      padding: 36px;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      transition: var(--transition);
+      border: 2px solid var(--green-100);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: var(--gradient-primary);
+      transform: scaleY(0);
+      transition: var(--transition);
+    }
+
+    .step:hover::before {
+      transform: scaleY(1);
+    }
+
+    .step:hover {
+      transform: translateX(12px);
+      box-shadow: var(--shadow-2xl);
+      border-color: var(--green-200);
+    }
+
+    .step .icon {
+      font-size: 3rem;
+      background: var(--gradient-primary);
+      color: white;
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      min-width: 96px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-green);
+      flex-shrink: 0;
+    }
+
+    .step .content h3 {
+      margin-bottom: 12px;
+      color: var(--text-primary);
+      font-size: 26px;
+      font-weight: 800;
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .step .content p {
+      color: var(--text-secondary);
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.8;
+      font-weight: 500;
+    }
+
+    /* ========== STATUS BADGES ========== */
+    .status {
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      display: inline-block;
+      letter-spacing: -0.01em;
+      border: 2px solid;
+    }
+
+    .status.listed {
+      background: var(--orange-50);
+      color: var(--orange-600);
+      border-color: var(--orange-500);
+    }
+
+    .status.matched {
+      background: var(--blue-50);
+      color: var(--blue-600);
+      border-color: var(--blue-500);
+    }
+
+    .status.picked-up {
+      background: var(--green-50);
+      color: var(--green-700);
+      border-color: var(--green-500);
+    }
+
+    /* ========== DASHBOARD ========== */
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px;
+      border-radius: var(--radius-xl);
+      background: var(--bg-secondary);
+      gap: 24px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--green-100);
+      transition: var(--transition);
+    }
+
+    .item-row:hover {
+      box-shadow: var(--shadow-xl);
+      transform: translateX(8px);
+      border-color: var(--green-200);
+    }
+
+    img.preview {
+      max-width: 100%;
+      max-height: 240px;
+      display: block;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ========== ADMIN PANEL ========== */
+    .admin-panel {
+      background: var(--bg-accent);
+      padding: 32px;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      margin-top: 20px;
+      border: 2px solid var(--green-200);
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .small-btn {
+      padding: 12px 24px;
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--green-200);
+      background: white;
+      color: var(--green-700);
+      cursor: pointer;
+      font-weight: 700;
+      transition: var(--transition);
+      font-size: 14px;
+    }
+
+    .small-btn:hover {
+      background: var(--green-600);
+      color: white;
+      border-color: var(--green-600);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      margin-top: 80px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 15px;
+      padding: 48px 20px;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+      box-shadow: var(--shadow-lg);
+      border-top: 1px solid var(--green-100);
+      font-weight: 600;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        padding: 48px 32px;
+      }
+
+      .cols-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .logo {
+        width: 48px;
+        height: 48px;
+      }
+
+      .hero-slide {
+        height: 350px;
+      }
+
+      .hero-text h1 {
+        font-size: 36px;
+      }
+
+      .how-hero h1 {
+        font-size: 40px;
+      }
+
+      nav {
+        gap: 6px;
+      }
+
+      nav a {
+        padding: 8px 14px;
+        font-size: 13px;
+      }
+
+      .ngo-card {
+        width: 100%;
+        max-width: 380px;
+      }
+
+      .step {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .step .icon {
+        min-width: 80px;
+        height: 80px;
+        font-size: 2.5rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 16px;
+      }
+
+      header .container {
+        flex-direction: column;
+        gap: 20px;
+        padding: 0 16px;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero-text h1 {
+        font-size: 28px;
+      }
+
+      .hero-inner {
+        padding: 32px 24px;
+      }
+
+      .auth-screen {
+        padding: 32px 24px;
+        margin: 6vh auto;
+      }
+
+      .auth-screen h2 {
+        font-size: 28px;
+      }
+
+      .how-hero h1 {
+        font-size: 32px;
+      }
+
+      .ngos-page h1 {
+        font-size: 36px;
+      }
+    }
+
+    /* ========== SPECIAL EFFECTS ========== */
+    .eco-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gradient-primary);
+      color: white;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-green);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow: var(--shadow-green);
+      }
+      50% {
+        box-shadow: 0 0 20px 0 rgba(34, 197, 94, 0.5);
+      }
+    }
+
+    /* Smooth page transitions */
+    section {
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-root">
+    <header id="app-header" style="display:none">
+      <div class="container">
+        <div class="brand">
+          <div class="logo" id="logoWrap">
+            <img src="png.jpeg" alt="Community Share Logo" id="logoImg" onerror="this.style.display='none'">
+            <div id="logoTextFallback" style="display:none">CS</div>
+          </div>
+          <div class="brand-title">
+            <div class="title">Community Share</div>
+            <div class="subtitle">Connect donors, NGOs, and receivers</div>
+          </div>
+        </div>
+        <nav>
+          <a href="#/" data-link>Home</a>
+          <a href="#/how" data-link>How It Works</a>
+          <a href="#/donate" data-link>Donate</a>
+          <a href="#/ngos" data-link>NGOs</a>
+          <a href="#/dashboard" data-link>My Donations</a>
+          <a href="#/admin" data-link id="adminLink" style="display:none">Admin</a>
+          <a href="#" id="logoutBtn" style="margin-left:8px;display:none">Logout</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Auth -->
+    <div id="authWrap">
+      <div id="signupScreen" class="auth-screen">
+        <h2>Create Account</h2>
+        <input id="su_name" placeholder="Full name" />
+        <input id="su_email" placeholder="Email address" />
+        <input id="su_pass" placeholder="Password" type="password" />
+        <button id="su_btn">Sign Up</button>
+        <p class="muted">Already have an account? <span class="linkish" id="gotoLogin">Login here</span></p>
+      </div>
+
+      <div id="loginScreen" class="auth-screen" style="display:none">
+        <h2>Welcome Back</h2>
+        <input id="li_email" placeholder="Email address" />
+        <input id="li_pass" placeholder="Password" type="password" />
+        <button id="li_btn">Login</button>
+        <p class="muted">New here? <span class="linkish" id="gotoSignup">Create an account</span></p>
+        <p class="muted" style="margin-top:12px;font-size:12px">Admin credentials: <strong>admin@community.com</strong> / <strong>admin123</strong></p>
+      </div>
+    </div>
+
+    <!-- SPA -->
+    <main id="spa" style="display:none">
+      <div class="container">
+        <!-- Home -->
+        <section id="homeView">
+          <div class="hero card" id="heroRoot">
+            <img src="pg5.jpg" class="hero-slide active" data-index="0" alt="Community giving" />
+            <img src="pg9.jpg" class="hero-slide" data-index="1" alt="Donation collection" />
+            <img src="pg8.jpg" class="hero-slide" data-index="2" alt="Helping hands" />
+            
+            <div class="hero-controls">
+              <button id="prevSlide">&lt;</button>
+              <button id="pauseSlide">||</button>
+              <button id="nextSlide">&gt;</button>
+            </div>
+
+            <div class="hero-inner" id="heroInner">
+              <div class="hero-text">
+                <h1>Give with Purpose, Impact with Heart</h1>
+                <p>Join our community of changemakers. Donate items you no longer need, connect with verified NGOs, and watch your contributions create real impact. Track your eco-impact and earn rewards for every act of kindness.</p>
+                <div class="hero-cta">
+                  <a href="#/donate"><button class="btn btn-primary">Start Donating 🌱</button></a>
+                  <a href="#/how"><button class="btn btn-ghost">Learn How →</button></a>
+                </div>
+              </div>
+              <div>
+                <div class="hero-card">
+                  <strong>Quick Start Guide</strong>
+                  <ol>
+                    <li>📸 Upload an item (Clothes, Books, or Food)</li>
+                    <li>🤝 Get matched with nearby NGOs</li>
+                    <li>🚚 Schedule convenient pickup or drop-off</li>
+                    <li>🌟 Earn Eco Points and track your impact</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid cols-2" style="margin-top:24px">
+            <div class="card">
+              <h2>Our Mission</h2>
+              <p class="muted">Community Share bridges the gap between abundance and need. We connect generous donors with verified NGOs and families, ensuring every item finds its perfect home. Together, we're building a sustainable, caring community where nothing goes to waste and everyone thrives.</p>
+            </div>
+            <div class="card">
+              <h3>Make a Difference Today</h3>
+              <p class="muted">Your unused items can change lives. That jacket gathering dust? It could warm someone this winter. Those books you've read? They could educate a child. Start your giving journey now.</p>
+              <div style="margin-top:16px">
+                <a href="#/donate"><button class="btn btn-primary">Donate Now 💚</button></a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- How It Works -->
+        <section id="howView" style="display:none">
+          <div class="how-hero">
+            <h1>How It Works</h1>
+            <p>Your journey from donation to impact in 4 simple steps 🌍</p>
+          </div>
+
+          <div class="slider" id="howSliderRoot">
+            <img src="pg18.jpg" class="slide active" alt="Upload your donation">
+            <img src="pg14.jpg" class="slide" alt="Match with NGOs">
+            <img src="pg13.jpg" class="slide" alt="Arrange pickup">
+            <img src="pg15.jpg" class="slide" alt="Earn rewards">
+            <button class="prev" id="howPrev">&#10094;</button>
+            <button class="next" id="howNext">&#10095;</button>
+            <div class="dots" id="howDots"></div>
+          </div>
+
+          <div class="timeline">
+            <div class="step">
+              <div class="icon">📸</div>
+              <div class="content">
+                <h3>1️⃣ Upload Your Donation</h3>
+                <p>Snap a photo of your item, write a brief description, and select the category. Our easy-to-use form makes listing items quick and simple—done in under 2 minutes!</p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="icon">🤝</div>
+              <div class="content">
+                <h3>2️⃣ Get Matched with NGOs</h3>
+                <p>Our smart matching system automatically finds verified NGOs near you that need your specific items. Review the matches and choose the organization you'd like to support.</p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="icon">🚚</div>
+              <div class="content">
+                <h3>3️⃣ Arrange Pickup or Drop-off</h3>
+                <p>Coordinate with the NGO for convenient pickup at your doorstep, or drop off at their location. Our trusted partners make the handover smooth and hassle-free.</p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="icon">🌱</div>
+              <div class="content">
+                <h3>4️⃣ Earn Eco Points & Track Impact</h3>
+                <p>Receive Eco Points for every donation! Watch your impact grow, see how many lives you've touched, and join a community of conscious contributors making real change.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Donate -->
+        <section id="donateView" style="display:none" class="card">
+          <h2>Donate an Item</h2>
+          <div class="cols-2 grid" style="margin-top:20px">
+            <div>
+              <label>Item Title</label>
+              <input id="d_title" type="text" placeholder="e.g., Kids winter jacket, size 8" />
+
+              <label>Category</label>
+              <select id="d_category">
+                <option value="Clothes">Clothes</option>
+                <option value="Books">Books</option>
+                <option value="Food">Food</option>
+              </select>
+
+              <label>Condition</label>
+              <select id="d_condition">
+                <option>New</option>
+                <option>Good</option>
+                <option>Fair</option>
+              </select>
+
+              <label>Description (minimum 15 characters)</label>
+              <textarea id="d_desc" placeholder="Describe your item in detail..."></textarea>
+
+              <label>Upload Photo (max 3 MB, images only)</label>
+              <input id="d_file" type="file" accept="image/*" />
+
+              <div style="margin-top:20px;display:flex;gap:12px">
+                <button id="d_listBtn">List Item & Earn Points 🌟</button>
+                <button id="d_clearBtn" style="background:#ef4444;color:white;box-shadow:0 4px 14px 0 rgba(239, 68, 68, 0.39)">Clear Form</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="card" style="background:var(--bg-accent);border-color:var(--green-200)">
+                <div class="muted-small" style="margin-bottom:12px">Live Preview</div>
+                <div id="previewBox" style="border:2px dashed var(--green-300);padding:16px;border-radius:var(--radius-lg);margin-top:12px;min-height:180px;display:flex;align-items:center;justify-content:center;background:white">No image selected</div>
+                <div style="margin-top:16px">
+                  <div id="pTitle" style="font-weight:800;font-size:18px;font-family:'Space Grotesk',sans-serif">Item Title</div>
+                  <div id="pMeta" class="muted-small" style="margin-top:4px">Category • Condition</div>
+                  <div id="pDesc" style="margin-top:12px;color:var(--text-secondary);line-height:1.7">Short description of the item.</div>
+                </div>
+              </div>
+              <div class="muted-note">💡 Tip: Clear photos and detailed descriptions help NGOs understand your donation better and match faster!</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- NGOs -->
+        <section id="ngosView" style="display:none" class="card">
+          <h2>Verified Partner NGOs</h2>
+          <p class="muted-small">Explore our trusted NGO partners and see available donation matches.</p>
+          <div id="ngosList" class="ngo-list" style="margin-top:20px"></div>
+        </section>
+
+        <section class="ngos-page">
+          <h1>Our Partner NGOs</h1>
+          <p>Together, we connect donations to those who need them most 💚</p>
+
+          <div class="ngo-list">
+            <div class="ngo-card">
+              <img src="pg19.jpg" alt="Global Mahanubhav Sangh">
+              <h3>Global Mahanubhav Sangh</h3>
+              <p>
+                📍 Satara Parisar, Aurangabad (Maharashtra)<br>
+                🕉️ Focus: Child welfare and education<br>
+                🗓️ Experience: 61 years<br>
+                ⭐ Rating: 4.7/5 (538 reviews)<br>
+                🏠 Shrikrishna Mandi Mahanubhav Aashram Trust, Paithan Road<br>
+                💬 Provides social welfare, spiritual guidance, and support for underprivileged children
+              </p>
+              <button onclick="matchItem('Clothes')">Match Clothes Donations</button>
+            </div>
+
+            <div class="ngo-card">
+              <img src="pg21.jpg" alt="Swami Nityanand Balgruh Anathalay">
+              <h3>Swami Nityanand Balgruh</h3>
+              <p>
+                📍 Satara Parisar, Aurangabad (Maharashtra)<br>
+                🧒 Focus: Orphan care and child welfare<br>
+                🕰️ Open until 5:00 PM daily<br>
+                ⭐ Rating: 4.4/5 (72 reviews)<br>
+                🏠 Ayyappa Mandir Road, Near Apratimpushpa Apartments<br>
+                💬 Provides shelter, nutritious meals, and quality education to orphaned and vulnerable children
+              </p>
+              <button onclick="matchItem('Food')">Match Food Donations</button>
+            </div>
+
+            <div class="ngo-card">
+              <img src="pg20.jpg" alt="Aadhar Vruddhashram">
+              <h3>Aadhar Vruddhashram</h3>
+              <p>
+                📍 Satara Parisar, Aurangabad (Maharashtra)<br>
+                👵 Focus: Elder care and support<br>
+                🗓️ Experience: 12 years<br>
+                ⭐ Rating: 4.7/5 (42 reviews)<br>
+                🏠 Beed Bypass, Near Satya Sai Seva Gramin Kendra<br>
+                💬 Compassionate care home providing accommodation, meals, and medical support for elderly citizens
+              </p>
+              <button onclick="matchItem('Books')">Match Book Donations</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dashboard -->
+        <section id="dashboardView" style="display:none">
+          <div class="card" style="background:var(--gradient-primary);color:white;border:none;box-shadow:var(--shadow-green)">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+              <div>
+                <div style="opacity:0.9;font-size:14px;font-weight:600">Your Eco Points</div>
+                <div style="font-size:48px;font-weight:900;font-family:'Space Grotesk',sans-serif;margin-top:4px" id="pointsDisplay">0</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-size:16px;font-weight:600">Thank you for making a difference! 🌍</div>
+                <div style="opacity:0.9;font-size:14px;margin-top:4px">Every donation counts</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:24px">
+            <h2 style="margin-bottom:20px;font-family:'Space Grotesk',sans-serif;font-weight:800">My Donations</h2>
+            <div id="myDonationsList" style="display:grid;gap:16px"></div>
+          </div>
+        </section>
+
+        <!-- Admin -->
+        <section id="adminView" style="display:none" class="card">
+          <h2>Admin Control Panel</h2>
+          <div class="admin-panel">
+            <div class="admin-actions">
+              <button id="admin_refresh" class="small-btn">🔄 Refresh Data</button>
+              <button id="admin_export" class="small-btn">📥 Export JSON</button>
+              <button id="admin_clear" class="small-btn" style="background:var(--red-50);color:var(--red-600);border-color:var(--red-200)">🗑️ Delete All Items</button>
+            </div>
+
+            <div id="adminUsers" style="margin-bottom:20px"></div>
+            <div id="adminItems"></div>
+          </div>
+        </section>
+
+        <footer>Made with ♥ for communities — Community Share © 2024</footer>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    /* ---------- Storage ---------- */
+    const KEY_ITEMS = 'cs_items_v1';
+    const KEY_POINTS = 'cs_points_v1';
+    const KEY_USERS = 'cs_users_v1';
+    const KEY_CURRENT = 'cs_current_v1';
+
+    /* ---------- NGOs ---------- */
+    const NGOS = [
+      {id:'ngo1',name:'Global Mahanubhav Sangh',needs:['Clothes','Books']},
+      {id:'ngo2',name:'Swami Nityanand Balgruh Anathalay',needs:['Books','Food']},
+      {id:'ngo3',name:'Aadhar Vruddhashram',needs:['Books']}
+    ];
+
+    /* ---------- Helpers ---------- */
+    function loadItems(){ try {return JSON.parse(localStorage.getItem(KEY_ITEMS) || '[]');} catch(e){return []} }
+    function saveItems(v){ localStorage.setItem(KEY_ITEMS, JSON.stringify(v)); }
+    function loadPoints(){ return Number(localStorage.getItem(KEY_POINTS) || 0); }
+    function savePoints(v){ localStorage.setItem(KEY_POINTS, String(v)); }
+    function loadUsers(){ try {return JSON.parse(localStorage.getItem(KEY_USERS) || '[]');} catch(e){return []} }
+    function saveUsers(u){ localStorage.setItem(KEY_USERS, JSON.stringify(u)); }
+    function setCurrent(u){ localStorage.setItem(KEY_CURRENT, JSON.stringify(u)); }
+    function getCurrent(){ try {return JSON.parse(localStorage.getItem(KEY_CURRENT) || 'null'); } catch(e){return null} }
+    function clearCurrent(){ localStorage.removeItem(KEY_CURRENT); }
+
+    /* ---------- State ---------- */
+    let currentUser = getCurrent();
+    const headerEl = document.getElementById('app-header');
+    const spaEl = document.getElementById('spa');
+    const authWrap = document.getElementById('authWrap');
+    const signupScreen = document.getElementById('signupScreen');
+    const loginScreen = document.getElementById('loginScreen');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const adminLink = document.getElementById('adminLink');
+
+    let heroSlides = [];
+    let heroSlideIndex = 0;
+    let heroInterval = null;
+    let heroPlaying = true;
+
+    const d_file = document.getElementById('d_file');
+    const previewBox = document.getElementById('previewBox');
+    const pTitle = document.getElementById('pTitle');
+    const pMeta = document.getElementById('pMeta');
+    const pDesc = document.getElementById('pDesc');
+
+    /* ---------- Auth Handlers ---------- */
+    document.getElementById('gotoLogin').addEventListener('click', ()=>{ signupScreen.style.display='none'; loginScreen.style.display='block'; });
+    document.getElementById('gotoSignup').addEventListener('click', ()=>{ loginScreen.style.display='none'; signupScreen.style.display='block'; });
+
+    document.getElementById('su_btn').addEventListener('click', ()=> {
+      const name = document.getElementById('su_name').value.trim();
+      const email = document.getElementById('su_email').value.trim().toLowerCase();
+      const pass = document.getElementById('su_pass').value;
+      if(!name||!email||!pass){ return alert('Please fill all fields'); }
+      const users = loadUsers();
+      if(users.some(u=>u.email===email)){ return alert('Email already registered. Please login.'); }
+      users.push({name,email,pass,createdAt:new Date().toISOString()});
+      saveUsers(users);
+      alert('Account created successfully! Please login.');
+      signupScreen.style.display='none'; loginScreen.style.display='block';
+    });
+
+    document.getElementById('li_btn').addEventListener('click', ()=> {
+      const email = document.getElementById('li_email').value.trim().toLowerCase();
+      const pass = document.getElementById('li_pass').value;
+      const users = loadUsers();
+      if(email === 'admin@community.com' && pass === 'admin123' && !users.some(u=>u.email==='admin@community.com')) {
+        users.push({name:'Admin',email:'admin@community.com',pass:'admin123',createdAt:new Date().toISOString()});
+        saveUsers(users);
+      }
+      const user = users.find(u=>u.email===email && u.pass===pass);
+      if(!user) return alert('Invalid credentials');
+      currentUser = user;
+      setCurrent(user);
+      initAfterLogin();
+    });
+
+    logoutBtn.addEventListener('click', ()=> {
+      clearCurrent();
+      currentUser = null;
+      showAuth();
+      location.hash = '/';
+    });
+
+    /* ---------- Init ---------- */
+    window.addEventListener('load', ()=>{
+      heroSlides = Array.from(document.querySelectorAll('.hero-slide'));
+      if(currentUser) initAfterLogin();
+      else showAuth();
+      setupHeroSlideshow();
+    });
+
+    function showAuth(){
+      authWrap.style.display='block';
+      spaEl.style.display='none';
+      headerEl.style.display='none';
+      signupScreen.style.display='block';
+      loginScreen.style.display='none';
+    }
+
+    function initAfterLogin(){
+      headerEl.style.display='block';
+      authWrap.style.display='none';
+      spaEl.style.display='block';
+      logoutBtn.style.display='inline';
+      if(currentUser && currentUser.email === 'admin@community.com') adminLink.style.display='inline'; 
+      else adminLink.style.display='none';
+      window.addEventListener('hashchange', render);
+      setupDonateForm();
+      renderNGOs();
+      renderAdmin();
+      if(!location.hash || location.hash === '#/' || location.hash === '') location.hash = '#/';
+      render();
+    }
+
+    /* ---------- Router ---------- */
+    const navLinks = document.querySelectorAll('nav a[data-link]');
+    function setActiveLink(path){
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#'+path));
+    }
+    const views = {
+      home: document.getElementById('homeView'),
+      how: document.getElementById('howView'),
+      donate: document.getElementById('donateView'),
+      ngos: document.getElementById('ngosView'),
+      dashboard: document.getElementById('dashboardView'),
+      admin: document.getElementById('adminView')
+    };
+    function render(){
+      const raw = (location.hash.replace('#','') || '/');
+      const path = raw.split('?')[0];
+      Object.values(views).forEach(v=>v.style.display='none');
+      if(path === '/' || path==='' || path === '/home') { views.home.style.display='block'; setActiveLink('/'); }
+      else if(path.startsWith('/how')) { views.how.style.display='block'; setActiveLink('/how'); initHowSlider(); }
+      else if(path.startsWith('/donate')) { views.donate.style.display='block'; setActiveLink('/donate'); }
+      else if(path.startsWith('/ngos')) { views.ngos.style.display='block'; setActiveLink('/ngos'); renderNGOs(); }
+      else if(path.startsWith('/dashboard')) { views.dashboard.style.display='block'; setActiveLink('/dashboard'); renderDashboard(); }
+      else if(path.startsWith('/admin')) {
+        if(currentUser && currentUser.email === 'admin@community.com'){
+          views.admin.style.display='block'; setActiveLink('/admin'); renderAdmin();
+        } else {
+          alert('Admin access required'); location.hash = '#/'; render();
+        }
+      } else { views.home.style.display='block'; setActiveLink('/'); }
+    }
+
+    /* ---------- Hero Slideshow ---------- */
+    function setupHeroSlideshow(){
+      const prevBtn = document.getElementById('prevSlide');
+      const nextBtn = document.getElementById('nextSlide');
+      const pauseBtn = document.getElementById('pauseSlide');
+      if(!heroSlides.length) heroSlides = Array.from(document.querySelectorAll('.hero-slide'));
+      heroSlides.forEach(s => s.style.display = 'block');
+      prevBtn.addEventListener('click', ()=>{ gotoHeroSlide(heroSlideIndex - 1); });
+      nextBtn.addEventListener('click', ()=>{ gotoHeroSlide(heroSlideIndex + 1); });
+      pauseBtn.addEventListener('click', ()=>{ toggleHeroPlay(pauseBtn); });
+      const heroRoot = document.getElementById('heroRoot');
+      heroRoot.addEventListener('mouseenter', ()=> pauseHeroSlideshow(true));
+      heroRoot.addEventListener('mouseleave', ()=> pauseHeroSlideshow(false));
+      startHeroSlideshow();
+    }
+    function startHeroSlideshow(){ stopHeroSlideshow(); heroInterval = setInterval(()=> gotoHeroSlide(heroSlideIndex+1), 5000); heroPlaying = true; document.getElementById('pauseSlide').textContent = '||'; }
+    function stopHeroSlideshow(){ if(heroInterval) clearInterval(heroInterval); heroInterval = null; heroPlaying = false; document.getElementById('pauseSlide').textContent = '▶'; }
+    function pauseHeroSlideshow(paused){ if(paused) stopHeroSlideshow(); else startHeroSlideshow(); }
+    function toggleHeroPlay(btn){ if(heroPlaying) stopHeroSlideshow(); else startHeroSlideshow(); }
+    function gotoHeroSlide(i){
+      if(!heroSlides.length) return;
+      heroSlides[heroSlideIndex].classList.remove('active');
+      heroSlideIndex = (i + heroSlides.length) % heroSlides.length;
+      heroSlides[heroSlideIndex].classList.add('active');
+    }
+
+    /* ---------- How Slider ---------- */
+    let howSliderInitialized = false;
+    function initHowSlider(){
+      if(howSliderInitialized) return;
+      const root = document.getElementById('howSliderRoot');
+      if(!root) return;
+      const slides = Array.from(root.querySelectorAll('.slide'));
+      const nextBtn = document.getElementById('howNext');
+      const prevBtn = document.getElementById('howPrev');
+      const dotsContainer = document.getElementById('howDots');
+      let index = 0;
+      let timer = null;
+
+      slides.forEach((_, i) => {
+        const dot = document.createElement('span');
+        dot.className = 'dot' + (i===0? ' active':'');
+        dot.addEventListener('click', ()=> { index = i; showSlide(i); resetTimer(); });
+        dotsContainer.appendChild(dot);
+      });
+      const dots = Array.from(dotsContainer.children);
+
+      function showSlide(i){
+        slides.forEach((s,j)=> s.classList.toggle('active', j===i));
+        dots.forEach((d,j)=> d.classList.toggle('active', j===i));
+      }
+      function nextSlide(){ index = (index + 1) % slides.length; showSlide(index); }
+      function prevSlide(){ index = (index - 1 + slides.length) % slides.length; showSlide(index); }
+      nextBtn.addEventListener('click', ()=>{ nextSlide(); resetTimer(); });
+      prevBtn.addEventListener('click', ()=>{ prevSlide(); resetTimer(); });
+
+      function resetTimer(){
+        if(timer) clearInterval(timer);
+        timer = setInterval(nextSlide, 4500);
+      }
+      root.addEventListener('mouseenter', ()=> { if(timer) clearInterval(timer); });
+      root.addEventListener('mouseleave', ()=> resetTimer());
+      resetTimer();
+      howSliderInitialized = true;
+    }
+
+    /* ---------- Donate Form ---------- */
+    function setupDonateForm(){
+      const title = document.getElementById('d_title');
+      const category = document.getElementById('d_category');
+      const condition = document.getElementById('d_condition');
+      const desc = document.getElementById('d_desc');
+      const listBtn = document.getElementById('d_listBtn');
+      const clearBtn = document.getElementById('d_clearBtn');
+
+      let imageData = null;
+      d_file.addEventListener('change', e=>{
+        const f = e.target.files[0];
+        if(!f){ imageData = null; previewBox.innerHTML='No image selected'; return; }
+        if(!f.type.startsWith('image/')) { alert('Please upload a valid image file'); e.target.value=''; return; }
+        if(f.size > 3 * 1024 * 1024){ alert('Image too large (max 3 MB)'); e.target.value=''; return; }
+
+        const name = f.name.toLowerCase();
+        const selectedCategory = category.value;
+        const keywords = {
+          'Clothes': ['cloth','clothes','jacket','shirt','pant','dress','sweater'],
+          'Books': ['book','novel','textbook','paperback','hardcover','story'],
+          'Food': ['food','rice','meal','canned','grocer','packet','snack']
+        };
+        let mismatch = false;
+        if(selectedCategory && !keywords[selectedCategory].some(k => name.includes(k))){
+          mismatch = true;
+        }
+
+        const r = new FileReader();
+        r.onload = ()=>{
+          imageData = r.result;
+          previewBox.innerHTML = `<img class="preview" src="${imageData}" alt="preview" />`;
+          if(mismatch){
+            const ok = confirm('Warning: the image filename doesn\'t seem to match the category. Continue anyway?');
+            if(!ok){ imageData = null; d_file.value=''; previewBox.innerHTML = 'No image selected'; }
+          }
+        };
+        r.readAsDataURL(f);
+      });
+
+      function updatePreview(){
+        pTitle.textContent = title.value || 'Item Title';
+        pMeta.textContent = `${category.value} • ${condition.value}`;
+        pDesc.textContent = desc.value || 'Short description of the item.';
+      }
+      title.addEventListener('input', updatePreview);
+      category.addEventListener('change', updatePreview);
+      condition.addEventListener('change', updatePreview);
+      desc.addEventListener('input', updatePreview);
+
+      listBtn.addEventListener('click', ()=>{
+        if(!title.value.trim()){ return alert('Please add a title'); }
+        if((desc.value||'').trim().length < 15){ return alert('Description must be at least 15 characters.'); }
+        if(!d_file.files[0]){ return alert('Please upload a photo (max 3MB).'); }
+        const f = d_file.files[0];
+        if(!f.type.startsWith('image/')) { return alert('File must be an image.'); }
+        if(f.size > 3 * 1024 * 1024) { return alert('Image too large (max 3 MB).'); }
+
+        const items = loadItems();
+        const item = {
+          id: Date.now().toString(),
+          owner: currentUser.email,
+          title: title.value.trim(),
+          category: category.value,
+          condition: condition.value,
+          description: desc.value.trim(),
+          image: previewBox.querySelector('img') ? previewBox.querySelector('img').src : null,
+          status: 'listed',
+          matchedWith: null,
+          createdAt: new Date().toISOString()
+        };
+        items.unshift(item);
+        saveItems(items);
+        const pts = loadPoints() + 5;
+        savePoints(pts);
+        alert('🎉 Item listed successfully! You earned 5 Eco Points!');
+        title.value=''; category.value='Clothes'; condition.value='Good'; desc.value=''; d_file.value=''; previewBox.innerHTML='No image selected'; updatePreview();
+        location.hash = '#/dashboard';
+        render();
+      });
+
+      clearBtn.addEventListener('click', ()=>{
+        title.value=''; category.value='Clothes'; condition.value='Good'; desc.value=''; d_file.value=''; previewBox.innerHTML='No image selected'; updatePreview();
+      });
+
+      updatePreview();
+    }
+
+    /* ---------- NGOs ---------- */
+    function renderNGOs(){
+      const container = document.getElementById('ngosList');
+      const items = loadItems();
+      if(!container) return;
+      container.innerHTML = NGOS.map(ngo => {
+        const matches = items.filter(it => it.status==='listed' && ngo.needs.includes(it.category));
+        return `
+          <div class="ngo card">
+            <div style="font-weight:800;font-size:18px;font-family:'Space Grotesk',sans-serif">${ngo.name}</div>
+            <div class="muted-small" style="margin-top:4px">Accepts: ${ngo.needs.join(', ')}</div>
+            <div style="margin-top:16px">
+              <div class="muted-small" style="font-weight:700">Available Matches (${matches.length}):</div>
+              ${matches.length === 0 ? '<div class="muted-small" style="margin-top:8px">No current matches</div>' : `<ul style="padding-left:20px;margin-top:12px">${matches.map(it=>`<li style="margin:12px 0;display:flex;align-items:center;justify-content:space-between;gap:12px"><div><strong>${it.title}</strong><div class="muted-small">${it.category} • ${it.condition}</div></div><div><button data-match="${it.id}|${ngo.id}" style="padding:8px 16px;font-size:13px">Match</button></div></li>`).join('')}</ul>`}
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.querySelectorAll('[data-match]').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const [itemId, ngoId] = btn.getAttribute('data-match').split('|');
+          const items = loadItems();
+          const idx = items.findIndex(it => it.id===itemId);
+          if(idx===-1) return alert('Item not found');
+          items[idx].status = 'matched';
+          items[idx].matchedWith = ngoId;
+          saveItems(items);
+          alert('✅ Successfully matched! The NGO will contact you soon for pickup.');
+          renderNGOs();
+        });
+      });
+    }
+
+    /* ---------- Dashboard ---------- */
+    function renderDashboard(){
+      document.getElementById('pointsDisplay').textContent = loadPoints();
+      const items = loadItems();
+      const my = items.filter(it => it.owner === currentUser.email);
+      const container = document.getElementById('myDonationsList');
+      if(my.length === 0){
+        container.innerHTML = '<div class="card muted-small" style="text-align:center;padding:48px">No donations yet. <a href="#/donate" style="color:var(--green-600);font-weight:700">Start donating →</a></div>';
+        return;
+      }
+      container.innerHTML = my.map(it => `
+        <div class="item-row card">
+          <div style="display:flex;gap:16px;align-items:center;flex:1">
+            <div style="width:80px;height:80px;border-radius:var(--radius-lg);overflow:hidden;background:var(--bg-accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid var(--green-200)">
+              ${it.image?`<img src="${it.image}" style="width:100%;height:100%;object-fit:cover"/>`:'📦'}
+            </div>
+            <div style="flex:1;min-width:0">
+              <div style="font-weight:800;font-size:17px;font-family:'Space Grotesk',sans-serif">${it.title}</div>
+              <div class="muted-small" style="margin-top:4px">${it.category} • ${it.condition}</div>
+              <div style="margin-top:8px;color:var(--text-secondary);font-size:14px">${it.description || ''}</div>
+              <div class="muted-small" style="margin-top:6px">📅 ${new Date(it.createdAt).toLocaleDateString()}</div>
+            </div>
+          </div>
+          <div style="text-align:right;display:flex;flex-direction:column;gap:12px;align-items:flex-end">
+            <div class="status ${it.status}">${it.status.replace('-', ' ')}</div>
+            ${it.status === 'matched' ? `<button data-pickup="${it.id}" style="padding:10px 20px;font-size:13px">✓ Mark Picked Up</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+      document.querySelectorAll('[data-pickup]').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const id = btn.getAttribute('data-pickup');
+          const items = loadItems();
+          const idx = items.findIndex(it => it.id === id);
+          if(idx === -1) return alert('Not found');
+          items[idx].status = 'picked-up';
+          saveItems(items);
+          alert('✅ Marked as picked up. Thank you for your contribution!');
+          renderDashboard();
+        });
+      });
+    }
+
+    /* ---------- Admin ---------- */
+    function renderAdmin(){
+      if(!currentUser || currentUser.email !== 'admin@community.com') return;
+      
+      const users = loadUsers();
+      const items = loadItems();
+      
+      document.getElementById('admin_refresh').onclick = ()=> { renderAdmin(); alert('Data refreshed'); };
+      document.getElementById('admin_export').onclick = ()=> {
+        const data = JSON.stringify(items, null, 2);
+        const blob = new Blob([data], {type:'application/json'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'community_share_export.json';
+        a.click();
+      };
+      document.getElementById('admin_clear').onclick = ()=> {
+        if(confirm('⚠️ Delete all items? This cannot be undone.')){
+          saveItems([]);
+          renderAdmin();
+          alert('All items deleted');
+        }
+      };
+
+      const usersHTML = `<div class="card"><h3 style="font-family:'Space Grotesk',sans-serif">Registered Users (${users.length})</h3><ul style="margin-top:12px">${users.map(u=>`<li style="margin:8px 0;padding:8px;background:var(--bg-accent);border-radius:var(--radius-md)"><strong>${u.name}</strong> • ${u.email} • Joined ${new Date(u.createdAt).toLocaleDateString()}</li>`).join('')}</ul></div>`;
+      const itemsHTML = `<div class="card"><h3 style="font-family:'Space Grotesk',sans-serif">All Items (${items.length})</h3>${items.length === 0 ? '<p class="muted-small" style="margin-top:12px">No items</p>' : `<ul style="margin-top:12px">${items.map(it=>`<li style="margin:8px 0;padding:8px;background:var(--bg-accent);border-radius:var(--radius-md)"><strong>${it.title}</strong> • ${it.category} • <span class="status ${it.status}" style="padding:4px 12px;font-size:11px">${it.status}</span> • Owner: ${it.owner}</li>`).join('')}</ul>`}</div>`;
+      
+      document.getElementById('adminUsers').innerHTML = usersHTML;
+      document.getElementById('adminItems').innerHTML = itemsHTML;
+    }
+
+    function matchItem(category) {
+      alert(`Matching ${category} donations! Please login and visit the NGOs page to see available items.`);
+    }
+  </script>
+</body>
+</html>
